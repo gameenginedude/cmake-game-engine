@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Coffee/Logs.h"
-#include <cstddef>
+#include "Coffee/Memory/Buffer.h"
+#include "Coffee/Memory/Memory.h"
+
 namespace Coffee {
 namespace Gfx {
 
@@ -16,9 +18,9 @@ struct PipelineInfo {};
 // ideally you'd wanna supply these to the pipeline (for some pipelines you can
 // let the game developer supply these too!)
 struct ShaderModule {
-  const std::byte *vertexShader;   // compiled bytecode
-  const std::byte *fragmentShader; // compiled bytecode
-  // some other custom shaders maybe
+  const Memory::Buffer *vertexShader;   // compiled bytecode
+  const Memory::Buffer *fragmentShader; // compiled bytecode
+  // some other shaders maybe
 };
 
 class Renderer {
@@ -41,9 +43,9 @@ public:
   void CreatePipeline(const ShaderModule &, const PipelineInfo &) {
     COFFEE_PRINT("Pipeline created");
   }
-  // void IssueDrawCommandToGPU(const GPUSavedData *) {
-  //   COFFEE_PRINT("Drawing frame as per the saved data");
-  // }
+  void IssueDrawCommandToGPU(const Memory::GpuSavedData &) {
+    COFFEE_PRINT("Drawing frame as per the saved data");
+  }
 
 private:
   Renderer();

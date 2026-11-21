@@ -10,12 +10,18 @@ add_library(Coffee INTERFACE)
 
 target_sources(
   Coffee
-  PUBLIC FILE_SET HEADERS BASE_DIRS ${ENGINE_INCLUDE_DIR}
+  PUBLIC FILE_SET
+         HEADERS
+         BASE_DIRS
+         ${ENGINE_INCLUDE_DIR}
          #
-         FILES ${ENGINE_INCLUDE_DIR}/Coffee/Coffee.h)
+         FILES
+         ${ENGINE_INCLUDE_DIR}/Coffee/Coffee.h
+         ${ENGINE_INCLUDE_DIR}/Coffee/Logs.h)
 
 target_link_libraries(Coffee INTERFACE Core Graphics)
 
+# for future prav: these are from the utils.cmake (included at the top)
 coffee_target_debug_compile_defs(Core PUBLIC)
 coffee_target_debug_compile_defs(Graphics PUBLIC)
 coffee_target_debug_compile_defs(Renderer PUBLIC)
@@ -25,7 +31,7 @@ coffee_target_debug_compile_defs(Memory PUBLIC)
 # --- INSTALL LIBS ---
 
 install(
-  TARGETS Coffee Core Graphics Renderer Loaders
+  TARGETS Coffee Core Graphics Renderer Loaders Memory
   EXPORT CoffeeTargets
   FILE_SET HEADERS)
 
@@ -34,9 +40,8 @@ install(
   EXPORT CoffeeTargets
   NAMESPACE Coffee::
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Coffee)
-install(
-    DIRECTORY ${ENGINE_ASSETS_DIR}
-    DESTINATION ${CMAKE_INSTALL_DATADIR}/Coffee)
+install(DIRECTORY ${ENGINE_ASSETS_DIR}
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/Coffee)
 
 include(CMakePackageConfigHelpers)
 

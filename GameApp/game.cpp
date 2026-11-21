@@ -43,10 +43,11 @@ int main() {
   // engine.Start(OnUpdate);
   engine.Start(movePlayer);
 
-  // ctx.graphics->RegisterScene(scene);
-  // ctx.graphics->PaintFrame();
+  ctx.graphics->RegisterScene(scene);
+  ctx.graphics->PaintFrame();
 
-  Gfx::Graphics::Destroy();
+  engine.Stop(); // optional, the destroy will stop engine anyway.
+  engine.Destroy();
 
   return 0;
 }

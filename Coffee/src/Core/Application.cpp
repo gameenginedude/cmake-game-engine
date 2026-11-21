@@ -10,6 +10,7 @@ Application *Application::s_instance = new Application();
 Application::Application() { COFFEE_PRINT("Application Created"); }
 
 Application::~Application() {
+  Time::Destroy();
   Window::Destroy();
   COFFEE_PRINT("Application Destroyed");
 }
@@ -18,6 +19,8 @@ void Application::Start(const OnUpdateFunc &onUpdate) {
   // window stuff
   m_window = &Window::Get();
   m_window->Create();
+
+  m_time = &Time::Get();
 
   StartGame(onUpdate);
 }

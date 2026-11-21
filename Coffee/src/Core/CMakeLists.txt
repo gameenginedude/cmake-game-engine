@@ -19,6 +19,7 @@ target_sources(
           #
           FILES
           ${ENGINE_INCLUDE_DIR}/Coffee/Core/Window.h
-  PRIVATE Application.cpp Window.cpp)
+          ${ENGINE_INCLUDE_DIR}/Coffee/Core/Time.h
+  PRIVATE Application.cpp Window.cpp Time.cpp)
 
 target_link_libraries(Core PRIVATE glfw)

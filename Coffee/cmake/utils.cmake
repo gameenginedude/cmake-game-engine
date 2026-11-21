@@ -5,6 +5,6 @@ macro(coffee_target_debug_compile_defs targetName scopeType)
   target_compile_definitions(
     ${targetName}
     ${scopeType}
-      $<$<AND:$<CONFIG:Debug>,$<BOOL:${COFFEE_${targetNameUpper}_DEBUG}>>:COFFEE_DEBUG>
+    $<$<AND:$<CONFIG:Debug>,$<BOOL:${COFFEE_${targetNameUpper}_DEBUG}>>:COFFEE_DEBUG>
   )
 endmacro()

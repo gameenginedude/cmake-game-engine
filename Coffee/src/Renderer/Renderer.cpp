@@ -1,8 +1,8 @@
 #include "Coffee/Logs.h"
+#include "Coffee/Memory/Memory.h"
 #define VULKAN_HPP_NO_STRUCT_CONSTRUCTORS
 
 #include "Coffee/Renderer/Renderer.h"
-#include <iostream>
 // #include <vulkan/vulkan.h>
 
 #if defined(__INTELLISENSE__) || !defined(USE_CPP20_MODULES)
@@ -19,6 +19,8 @@ vk::Instance vkInstance;
 
 Renderer::Renderer() { COFFEE_PRINT("Renderer Created"); }
 Renderer::~Renderer() {
+  Memory::Manager::EmptyMine();
+
   if (vkInstance)
     vkInstance.destroy();
   COFFEE_PRINT("Renderer Destroyed");

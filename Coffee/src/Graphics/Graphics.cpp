@@ -25,10 +25,15 @@ void Graphics::InitializeGraphics(OSWindow *window,
   // initializes required render passes, pipelines, shaders, etc
 
   // below dumb example initializes a basic material color pass
+  ShaderModule basicMaterialShaders{};
 
-  //   Loaders::LoadShadersAndCompile(VertexShader, std::byte *shaderByteCode)
-  // ShaderModule basicMaterialShading = {.vertexShader = VertexShader,
-  //                                      .fragmentShader = FragmentShader};
+  // takes in shader files (copied to ./install dir by cmake. at runtime, the
+  // app will be in ./install/bin so we go one dir up to ./install/share) and
+  // compiles it to bytecode
+  Loaders::LoadShadersAndCompile("../share/Coffee/shaders/basic.vert",
+                                 basicMaterialShaders.vertexShader);
+  Loaders::LoadShadersAndCompile("../share/Coffee/shaders/basic.frag",
+                                 basicMaterialShaders.fragmentShader);
 
   PipelineInfo basicMaterialPipeline = {
       // like some info about the material/surface properties specific to

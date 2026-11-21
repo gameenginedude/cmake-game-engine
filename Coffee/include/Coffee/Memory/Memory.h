@@ -71,7 +71,9 @@ private:
 class Manager {
 public:
   static const GpuSavedData &GetGpuData() { return s_gpuData; }
+  static void EmptyMine() { s_mine.Destroy(); }
 
+  // accesses the mine to copy data
   static void CopyMeshRelatedDataToGPU(const std::byte *meshesData) {
     COFFEE_PRINT("Copied Meshes related data to the GPU");
   }
@@ -84,8 +86,8 @@ public:
 
   // ... and so on...
 private:
-  inline static Mine &s_mine = Mine::Get();
-  inline static GpuSavedData s_gpuData{};
+  static Mine &s_mine;
+  inline static GpuSavedData s_gpuData{}; // just a bunch of refs, not real data
 };
 
 } // namespace Memory

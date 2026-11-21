@@ -13,4 +13,4 @@ target_sources(
           ${ENGINE_INCLUDE_DIR}/Coffee/Renderer/Renderer.h
   PRIVATE Renderer.cpp)
 
-target_link_libraries(Renderer PRIVATE Vulkan::Loader Vulkan::Headers)
+target_link_libraries(Renderer PRIVATE Memory Vulkan::Loader Vulkan::Headers)

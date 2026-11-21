@@ -30,6 +30,8 @@ public:
   Application &operator=(Application &&) = delete;
 
   void Start(const OnUpdateFunc &onUpdate);
+  // optional, the Destroy will stop engine anyway. but if ya wanna get
+  // some diagnostics before destroying, you can use this.
   void Stop();
 
   inline void GetContext(AppContext &ctx) const {

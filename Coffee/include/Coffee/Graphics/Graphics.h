@@ -28,6 +28,12 @@ public:
   Graphics &operator=(Graphics &&) = delete;
 
   void Init();
+  // registers the scene (sets the active scene that needs to be painted in the
+  // current frame). probably in the gfxConfig, they can set which camera(s) to
+  // use etc
+  void RegisterScene(const Scene &scene);
+  // paints frame based on the settings in the InitializeGraphics method
+  void PaintFrame();
 
 private:
   Graphics();
@@ -40,17 +46,9 @@ private:
   // specifies window, gfxConf like all the rendering settings (including
   // renderpasses to use, custom shaders for some peipelines etc)
   void InitializeGraphics(OSWindow *window, const GraphicsConfig &gfxConf);
-  // registers the scene (sets the active scene that needs to be painted in the
-  // current frame). probably in the gfxConfig, they can set which camera(s) to
-  // use etc
-  void RegisterScene(const Scene &scene);
-  // paints frame based on the settings above
-  void PaintFrame();
 
 private:
   Renderer *m_renderer = nullptr;
-  // Memory m_memory{};
-
   static Graphics *s_instance;
 };
 
