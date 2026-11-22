@@ -18,12 +18,9 @@ class Time {
   using TimeStamp = std::chrono::time_point<Clock>;
 
 public:
-  static Time &Get() { return *s_instance; }
-  static void Destroy() {
-    if (s_instance) {
-      delete s_instance;
-    }
-    s_instance = nullptr;
+  static Time &Get() {
+    static Time instance;
+    return instance;
   }
 
   Time(const Time &) = delete;
@@ -41,8 +38,6 @@ private:
 private:
   const TimeStamp m_startTime = Clock::now();
   TimeStamp m_prevFrameTime = m_startTime;
-
-  static Time *s_instance;
 };
 
 } // namespace Core

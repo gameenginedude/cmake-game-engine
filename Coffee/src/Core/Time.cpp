@@ -4,7 +4,6 @@
 
 namespace Coffee {
 namespace Core {
-Time *Time::s_instance = new Time();
 
 FrameData Time::UpdateFrameTime() {
   auto currentTime = Clock::now();

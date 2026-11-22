@@ -6,8 +6,10 @@ namespace Coffee {
 namespace Core {
 class Window {
 public:
-  static Window &Get();
-  static void Destroy();
+  static Window &Get() {
+    static Window instance;
+    return instance;
+  }
 
   Window(const Window &) = delete;
   Window &operator=(const Window &) = delete;
@@ -23,8 +25,6 @@ private:
 
 private:
   GLFWwindow *m_window = nullptr;
-
-  static Window *s_instance;
 };
 
 } // namespace Core

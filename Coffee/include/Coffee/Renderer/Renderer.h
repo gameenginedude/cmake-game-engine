@@ -25,8 +25,10 @@ struct ShaderModule {
 
 class Renderer {
 public:
-  static Renderer &Get();
-  static void Destroy();
+  static Renderer &Get() {
+    static Renderer instance;
+    return instance;
+  }
 
   Renderer(const Renderer &) = delete;
   Renderer &operator=(const Renderer &) = delete;
@@ -50,9 +52,6 @@ public:
 private:
   Renderer();
   ~Renderer();
-
-private:
-  static Renderer *s_instance;
 };
 
 } // namespace Gfx

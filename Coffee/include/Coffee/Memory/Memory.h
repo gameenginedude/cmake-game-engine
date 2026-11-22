@@ -28,8 +28,10 @@ struct GpuSavedData {
 class Mine {
 
 public:
-  static Mine &Get();
-  static void Destroy();
+  static Mine &Get() {
+    static Mine instance;
+    return instance;
+  }
 
   Mine(const Mine &) = delete;
   Mine &operator=(const Mine &) = delete;
@@ -44,8 +46,8 @@ public:
   }
 
 private:
-  Mine() { COFFEE_PRINT("Mine Created") };
-  ~Mine() { COFFEE_PRINT("Mine Destroyed") };
+  Mine() { COFFEE_PRINT("Mine Created"); }
+  ~Mine() { COFFEE_PRINT("Mine Destroyed"); }
 
 private:
   static Mine *s_instance;
@@ -71,7 +73,6 @@ private:
 class Manager {
 public:
   static const GpuSavedData &GetGpuData() { return s_gpuData; }
-  static void EmptyMine() { s_mine.Destroy(); }
 
   // accesses the mine to copy data
   static void CopyMeshRelatedDataToGPU(const std::byte *meshesData) {
@@ -81,12 +82,11 @@ public:
     COFFEE_PRINT("Copied Transforms data to the GPU memory");
   }
   static void CopyMaterialsDataToGPU(const std::byte *materialsData) {
-    COFFEE_PRINT("Copied Materials data to the GPU memory")
+    COFFEE_PRINT("Copied Materials data to the GPU memory");
   }
 
   // ... and so on...
 private:
-  static Mine &s_mine;
   inline static GpuSavedData s_gpuData{}; // just a bunch of refs, not real data
 };
 

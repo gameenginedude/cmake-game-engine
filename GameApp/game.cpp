@@ -35,19 +35,16 @@ int main() {
 
   MovePlayer movePlayer{playerCharacter};
 
+  // engine.Start(OnUpdate);
   engine.Start(movePlayer);
 
   Core::AppContext ctx;
   engine.GetContext(ctx);
 
-  // engine.Start(OnUpdate);
-  engine.Start(movePlayer);
-
   ctx.graphics->RegisterScene(scene);
   ctx.graphics->PaintFrame();
 
-  engine.Stop(); // optional, the destroy will stop engine anyway.
-  engine.Destroy();
+  engine.Stop();
 
   return 0;
 }

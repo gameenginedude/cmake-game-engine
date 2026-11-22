@@ -3,7 +3,6 @@
 #pragma once
 
 #include "Coffee/Logs.h"
-#include <iostream>
 #include <vector>
 
 namespace Coffee {
@@ -18,7 +17,7 @@ class TransformsData {
 class GameObject {
   // game object specific information
 public:
-  void Move() { std::cout << "Moved the game object!" << '\n'; }
+  void Move() { COFFEE_PRINT("Moved the game object!"); }
 
 private:
   TransformsData

@@ -1,10 +1,10 @@
 #include "Coffee/Core/Window.h"
 #include "Coffee/Logs.h"
+#include "GLFW/glfw3.h"
 #include <iostream>
 
 namespace Coffee {
 namespace Core {
-Window *Window::s_instance = new Window();
 
 Window::Window() { COFFEE_PRINT("Window Created"); }
 Window::~Window() { COFFEE_PRINT("Window Destroyed"); }
@@ -37,16 +37,5 @@ void Window::StartGameLoop() {
   glfwTerminate();
 }
 
-Window &Window::Get() { return *s_instance; }
-
-void Window::Destroy() {
-  if (s_instance)
-    delete s_instance;
-  else {
-    // throw error, log
-  }
-}
-
 } // namespace Core
-
 } // namespace Coffee

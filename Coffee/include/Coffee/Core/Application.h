@@ -22,7 +22,6 @@ public:
 
 public:
   static Application &Get();
-  static void Destroy();
 
   Application(const Application &) = delete;
   Application &operator=(const Application &) = delete;
@@ -56,7 +55,6 @@ private:
   Window *m_window{};
   Time *m_time{};
   Gfx::Graphics *m_graphics{};
-  static Application *s_instance;
 };
 
 } // namespace Core

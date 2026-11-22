@@ -19,8 +19,10 @@ struct GraphicsConfig {
 
 class Graphics {
 public:
-  static Graphics &Get();
-  static void Destroy();
+  static Graphics &Get() {
+    static Graphics instance;
+    return instance;
+  }
 
   Graphics(const Graphics &) = delete;
   Graphics &operator=(const Graphics &) = delete;
@@ -49,7 +51,6 @@ private:
 
 private:
   Renderer *m_renderer = nullptr;
-  static Graphics *s_instance;
 };
 
 } // namespace Gfx

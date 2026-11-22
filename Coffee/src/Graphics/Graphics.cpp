@@ -5,14 +5,9 @@
 
 namespace Coffee {
 namespace Gfx {
-Graphics *Graphics::s_instance = new Graphics();
 
 Graphics::Graphics() { COFFEE_PRINT("Graphics Created"); }
-
-Graphics::~Graphics() {
-  Renderer::Destroy();
-  COFFEE_PRINT("Graphics Destroyed");
-}
+Graphics::~Graphics() { COFFEE_PRINT("Graphics Destroyed"); }
 
 void Graphics::Init() {
   m_renderer = &Renderer::Get();
@@ -48,7 +43,7 @@ void Graphics::InitializeGraphics(OSWindow *window,
   // m_renderer.CreatePipeline(basicMaterialShading, basicMaterialPipeline);
   // m_renderer.CreateRenderPass(basicMaterialPass);
 
-  std::cout << "basic material render pass created, pipelines ready!" << '\n';
+  COFFEE_PRINT("basic material render pass created, pipelines ready!");
   // similarly write your own pipelines / renderpasses as per your need.
 }
 
@@ -72,14 +67,5 @@ void Graphics::RegisterScene(const Scene &scene) {
   // m_memory.CopyMaterialsDataToGPU(nullptr);
 }
 
-Graphics &Graphics::Get() { return *s_instance; }
-
-void Graphics::Destroy() {
-  if (s_instance)
-    delete s_instance;
-  else {
-    // throw error, log
-  }
-}
 } // namespace Gfx
 } // namespace Coffee

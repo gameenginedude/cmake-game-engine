@@ -11,7 +11,7 @@ namespace Loaders {
 inline void LoadShadersAndCompile(const std::string_view &shaderCodeFilePath,
                                   const Memory::Buffer *shaderByteCode) {
   COFFEE_PRINT(
-      "parsed shader code into byte code, ready to be used in pipelines")
+      "parsed shader code into byte code, ready to be used in pipelines");
 }
 } // namespace Loaders
 } // namespace Coffee
