@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Coffee/Core/CoreDefs.h"
 #include <GLFW/glfw3.h>
 
 namespace Coffee {
@@ -16,7 +17,7 @@ public:
   Window(Window &&) = delete;
   Window &operator=(Window &&) = delete;
 
-  void Create();
+  void Create(const WindowConfig &);
   void StartGameLoop();
 
 private:

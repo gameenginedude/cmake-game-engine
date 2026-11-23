@@ -9,12 +9,13 @@ namespace Core {
 Window::Window() { COFFEE_PRINT("Window Created"); }
 Window::~Window() { COFFEE_PRINT("Window Destroyed"); }
 
-void Window::Create() {
+void Window::Create(const WindowConfig &config) {
   if (!glfwInit())
     std::cout << "Error initing glfw" << '\n';
 
   /* Create a windowed mode window and its OpenGL context */
-  m_window = glfwCreateWindow(640, 480, "Hello World", NULL, NULL);
+  m_window =
+      glfwCreateWindow(config.width, config.height, config.name, NULL, NULL);
   if (!m_window) {
     glfwTerminate();
     // throw err
@@ -27,8 +28,6 @@ void Window::Create() {
 void Window::StartGameLoop() {
   /* Loop until the user closes the window */
   while (!glfwWindowShouldClose(m_window)) {
-    /* Swap front and back buffers */
-    glfwSwapBuffers(m_window);
 
     /* Poll for and process events */
     glfwPollEvents();

@@ -25,7 +25,7 @@ Application &Application::Get() {
 void Application::Start(const OnUpdateFunc &onUpdate) {
   // window stuff
 
-  m_window->Create();
+  m_window->Create({.width = 1920, .height = 1080, .name = "Game Window"});
   m_graphics->Init();
 
   StartGame(onUpdate);
@@ -42,7 +42,6 @@ void Application::StartGame(const OnUpdateFunc &onUpdate) {
     // let the game dev use this area
     //
     onUpdate(timeData);
-    StopGame();
   }
 }
 void Application::StopGame() { m_isGameStillRunning = false; }
