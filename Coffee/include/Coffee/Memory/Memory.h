@@ -3,6 +3,7 @@
 #include "Coffee/Logs.h"
 #include "Coffee/Memory/Buffer.h"
 #include "Coffee/Memory/Texture.h"
+#include <cstddef>
 
 namespace Coffee {
 namespace Memory {

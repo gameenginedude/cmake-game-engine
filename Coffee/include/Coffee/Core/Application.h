@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Coffee/Core/CoreDefs.h"
+#include "Coffee/Events/Observer.h"
 #include "Coffee/Graphics/Graphics.h"
+#include "Coffee/Logs.h"
 #include <functional>
 #include <stdexcept>
 
@@ -16,7 +18,7 @@ struct AppContext {
   Gfx::Graphics *graphics{};
 };
 
-class Application {
+class Application : public Events::Subscriber {
 public:
   using OnUpdateFunc = std::function<void(const FrameData &)>;
 
@@ -28,7 +30,11 @@ public:
   Application(Application &&) = delete;
   Application &operator=(Application &&) = delete;
 
-  void Start(const OnUpdateFunc &onUpdate);
+  void OnEvent(Events::Event &event) override {
+    COFFEE_PRINT("Application class: Event recieved");
+  }
+
+  void Start();
   // optional, the Destroy will stop engine anyway. but if ya wanna get
   // some diagnostics before destroying, you can use this.
   void Stop();
@@ -46,7 +52,7 @@ private:
   Application();
   ~Application();
 
-  void StartGame(const OnUpdateFunc &onUpdate);
+  void StartGame();
   void StopGame();
 
 private:

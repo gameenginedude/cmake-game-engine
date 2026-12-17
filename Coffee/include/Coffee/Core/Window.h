@@ -1,11 +1,12 @@
 #pragma once
 
 #include "Coffee/Core/CoreDefs.h"
+#include "Coffee/Events/Observer.h"
 #include <GLFW/glfw3.h>
 
 namespace Coffee {
 namespace Core {
-class Window {
+class Window : public Events::Publisher {
 public:
   static Window &Get() {
     static Window instance;
@@ -18,11 +19,13 @@ public:
   Window &operator=(Window &&) = delete;
 
   void Create(const WindowConfig &);
-  void StartGameLoop();
+  void PollEvents() const;
 
 private:
   Window();
   ~Window();
+
+  void SetCallbacks();
 
 private:
   GLFWwindow *m_window = nullptr;

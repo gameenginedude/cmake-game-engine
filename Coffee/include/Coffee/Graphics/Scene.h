@@ -3,6 +3,7 @@
 #pragma once
 
 #include "Coffee/Logs.h"
+#include <string>
 #include <vector>
 
 namespace Coffee {

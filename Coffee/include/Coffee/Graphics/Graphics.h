@@ -1,6 +1,14 @@
 #pragma once
 
+#include "Coffee/Events/Event.h"
+#include "Coffee/Events/MouseEvents.h"
+#include "Coffee/Events/Observer.h"
+#include "Coffee/Events/WindowEvents.h"
 #include "Coffee/Graphics/Scene.h"
+#include "Coffee/Logs.h"
+#include <concepts>
+#include <cstdint>
+#include <functional>
 
 namespace Coffee {
 namespace Gfx {
@@ -17,7 +25,7 @@ struct GraphicsConfig {
   // level rendering settings
 };
 
-class Graphics {
+class Graphics : public Events::Subscriber {
 public:
   static Graphics &Get() {
     static Graphics instance;
@@ -28,6 +36,39 @@ public:
   Graphics &operator=(const Graphics &) = delete;
   Graphics(Graphics &&) = delete;
   Graphics &operator=(Graphics &&) = delete;
+
+  void OnEvent(Events::Event &event) override {
+    // COFFEE_PRINT("Graphics class: Event recieved");
+
+    using namespace Events;
+
+    auto handleMouseMoveLambda = [this](MouseMovedEvent &mouseMove) -> bool {
+      COFFEE_PRINT("Graphics class:: MouseMove detected:: X : "
+                   << mouseMove.GetMouseXY().x
+                   << ", Y : " << mouseMove.GetMouseXY().y << "\n");
+      return true;
+    };
+
+    auto handleMouseClickedLambda =
+        [this](MouseClickedEvent &mouseClick) -> bool {
+      COFFEE_PRINT(
+          "Graphics class:: MouseClick detected:: X : "
+          << mouseClick.GetMouseXY().x << ", Y : " << mouseClick.GetMouseXY().y
+          << mouseClick.GetButtonTypeName() << " button clicked!" << "\n");
+      return true;
+    };
+
+    auto handleWindowSizeLamdba = [this](WindowResizedEvent &windowSize) {
+      COFFEE_PRINT("Graphics class:: WindowResize detected:: W : "
+                   << windowSize.GetWindowSize().width
+                   << ", H : " << windowSize.GetWindowSize().height << '\n');
+      return true;
+    };
+
+    Dispatcher eventDispatcher{event};
+
+    eventDispatcher.Dispatch<MouseMovedEvent>(handleMouseMoveLambda);
+  }
 
   void Init();
   // registers the scene (sets the active scene that needs to be painted in the

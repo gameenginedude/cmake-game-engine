@@ -1,6 +1,8 @@
 #pragma once
 
+#ifdef COFFEE_DEBUG
 #include "iostream"
+#endif
 
 namespace Coffee {
 #ifdef COFFEE_DEBUG

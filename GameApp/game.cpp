@@ -35,8 +35,11 @@ int main() {
 
   MovePlayer movePlayer{playerCharacter};
 
-  // engine.Start(OnUpdate);
-  engine.Start(movePlayer);
+  auto movePlayerLambda = [playerCharacter](const Core::FrameData &frameData) {
+    playerCharacter->Move();
+  };
+
+  engine.Start();
 
   Core::AppContext ctx;
   engine.GetContext(ctx);

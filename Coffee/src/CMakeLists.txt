@@ -5,6 +5,7 @@ add_subdirectory(Graphics)
 add_subdirectory(Renderer)
 add_subdirectory(Loaders)
 add_subdirectory(Memory)
+add_subdirectory(Events)
 
 add_library(Coffee INTERFACE)
 
@@ -26,12 +27,19 @@ coffee_target_debug_compile_defs(Core PUBLIC)
 coffee_target_debug_compile_defs(Graphics PUBLIC)
 coffee_target_debug_compile_defs(Renderer PUBLIC)
 coffee_target_debug_compile_defs(Loaders INTERFACE)
+coffee_target_debug_compile_defs(Events INTERFACE)
 coffee_target_debug_compile_defs(Memory PUBLIC)
 
 # --- INSTALL LIBS ---
 
 install(
-  TARGETS Coffee Core Graphics Renderer Loaders Memory
+  TARGETS Coffee
+          Core
+          Graphics
+          Renderer
+          Loaders
+          Memory
+          Events
   EXPORT CoffeeTargets
   FILE_SET HEADERS)
 
