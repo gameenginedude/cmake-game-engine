@@ -13,8 +13,9 @@ struct MouseXY {
 
 class MouseMovedEvent : public Event {
 public:
-  static constexpr EventType Type = EventType::MouseMoved;
   MouseMovedEvent(double x, double y) : m_mouseXY{x, y} {}
+
+  static constexpr EventType Type = EventType::MouseMoved;
 
   EventCategory GetEventCategory() const override {
     return EventCategory::MouseEvent;
@@ -33,6 +34,8 @@ class MouseClickedEvent : public Event {
 public:
   MouseClickedEvent(double x, double y, MouseButtonType buttonType)
       : m_mouseXY{x, y}, m_buttonType(buttonType) {}
+
+  static constexpr EventType Type = EventType::MouseClicked;
 
   EventCategory GetEventCategory() const override {
     return EventCategory::MouseEvent;

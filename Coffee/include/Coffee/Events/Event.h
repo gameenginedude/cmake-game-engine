@@ -46,12 +46,26 @@ private:
 
 inline Event::~Event() = default;
 
+template <typename T>
+concept IsEventDerived = std::derived_from<T, Event> && requires {
+  { T::Type } -> std::same_as<const EventType &>;
+};
+
+template <typename F, typename T>
+concept IsEventHandler = requires(const F &func, T &event) {
+  { func(event) } -> std::same_as<bool>;
+};
+
 class Dispatcher {
 public:
   Dispatcher(Event &event) : m_event(event) {}
 
-  template <typename T, typename F> void Dispatch(const F &handlerCallback) {
-    handlerCallback(static_cast<T &>(m_event));
+  template <IsEventDerived T, IsEventHandler<T> F> // templated Dispatch method
+  void Dispatch(const F &handlerCallback) {
+    if (m_event.GetEventType() == T::Type) {
+      m_event.SetIsEventHandled(m_event.IsEventHandled() ||
+                                handlerCallback(static_cast<T &>(m_event)));
+    }
   }
 
 private:

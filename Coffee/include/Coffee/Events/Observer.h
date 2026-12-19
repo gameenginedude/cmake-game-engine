@@ -30,6 +30,8 @@ public:
   void PublishEvent(Event &event) {
     for (Subscriber *sub : m_subscribers) {
       sub->OnEvent(event);
+      if (event.IsEventHandled()) // stop event propagation further
+        break;
     }
   }
 

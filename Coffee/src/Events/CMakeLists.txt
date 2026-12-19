@@ -11,4 +11,5 @@ target_sources(
          FILES
          ${ENGINE_INCLUDE_DIR}/Coffee/Events/Event.h
          ${ENGINE_INCLUDE_DIR}/Coffee/Events/MouseEvents.h
+         ${ENGINE_INCLUDE_DIR}/Coffee/Events/WindowEvents.h
          ${ENGINE_INCLUDE_DIR}/Coffee/Events/Observer.h)

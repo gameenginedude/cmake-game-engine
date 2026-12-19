@@ -63,7 +63,7 @@ void Window::SetCallbacks() {
   };
 
   auto setWindowSize = [](GLFWwindow *, int x, int y) {
-    static Events::WindowResizedEvent windowResizedEvent{};
+    Events::WindowResizedEvent windowResizedEvent{};
     windowResizedEvent.SetWindowSize(x, y);
 
     Window::Get().PublishEvent(windowResizedEvent);

@@ -31,7 +31,7 @@ public:
   Application &operator=(Application &&) = delete;
 
   void OnEvent(Events::Event &event) override {
-    COFFEE_PRINT("Application class: Event recieved");
+    // COFFEE_PRINT("Application class: Event recieved");
   }
 
   void Start();

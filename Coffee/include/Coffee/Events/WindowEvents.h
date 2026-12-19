@@ -12,6 +12,8 @@ struct WindowSize {
 
 class WindowResizedEvent : public Event {
 public:
+  static constexpr EventType Type = EventType::WindowResized;
+
   EventCategory GetEventCategory() const override {
     return EventCategory::WindowEvent;
   }

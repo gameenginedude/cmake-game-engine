@@ -38,8 +38,6 @@ public:
   Graphics &operator=(Graphics &&) = delete;
 
   void OnEvent(Events::Event &event) override {
-    // COFFEE_PRINT("Graphics class: Event recieved");
-
     using namespace Events;
 
     auto handleMouseMoveLambda = [this](MouseMovedEvent &mouseMove) -> bool {
@@ -51,14 +49,16 @@ public:
 
     auto handleMouseClickedLambda =
         [this](MouseClickedEvent &mouseClick) -> bool {
-      COFFEE_PRINT(
-          "Graphics class:: MouseClick detected:: X : "
-          << mouseClick.GetMouseXY().x << ", Y : " << mouseClick.GetMouseXY().y
-          << mouseClick.GetButtonTypeName() << " button clicked!" << "\n");
+      COFFEE_PRINT("Graphics class:: MouseClick detected:: X : "
+                   << mouseClick.GetMouseXY().x
+                   << ", Y : " << mouseClick.GetMouseXY().y << '\n'
+                   << mouseClick.GetMouseButtonTypeName()
+                   << " button clicked!\n");
       return true;
     };
 
-    auto handleWindowSizeLamdba = [this](WindowResizedEvent &windowSize) {
+    auto handleWindowSizeLamdba =
+        [this](WindowResizedEvent &windowSize) -> bool {
       COFFEE_PRINT("Graphics class:: WindowResize detected:: W : "
                    << windowSize.GetWindowSize().width
                    << ", H : " << windowSize.GetWindowSize().height << '\n');
@@ -68,6 +68,8 @@ public:
     Dispatcher eventDispatcher{event};
 
     eventDispatcher.Dispatch<MouseMovedEvent>(handleMouseMoveLambda);
+    eventDispatcher.Dispatch<MouseClickedEvent>(handleMouseClickedLambda);
+    eventDispatcher.Dispatch<WindowResizedEvent>(handleWindowSizeLamdba);
   }
 
   void Init();
