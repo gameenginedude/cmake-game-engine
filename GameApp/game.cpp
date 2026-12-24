@@ -1,50 +1,41 @@
 
 #include "Coffee/Coffee.h"
 
+#include <iostream>
 #include <string_view>
 
 using namespace Coffee;
 
-struct MovePlayer {
-  MovePlayer(Gfx::GameObject *gameObj) : gameObjectPtr(gameObj) {
-    // gameObjectPtr is initialized with value "gameObj" as soon as the
-    // MovePlayer object is created!!!!
-  }
-  void operator()(const Core::FrameData &frameData) { gameObjectPtr->Move(); }
-  Gfx::GameObject *gameObjectPtr;
-};
+class GameSystem {};
 
-void OnUpdate(const Core::FrameData &frameData) {
-  COFFEE_PRINT("Time elapsed: " << frameData.elapsed_S);
-}
+class UISystem {};
+
+class AudioSystem {};
+
+class DialogueSystem {};
+
+class CombatSystem {};
+
+// ... so on...
 
 int main() {
   Core::Application &engine = Core::Application::Get();
-  Loaders::GltfLoader loader{};
+  Loaders::CppFriendlyFormat fileData{};
 
+  Loaders::GltfLoader loader{};
   std::string_view filePath = "some/path/to/your/3dModel.gltf";
-  Loaders::CppFriendlyFormat fileData;
+  loader.LoadFrom3DFile(filePath, fileData);
 
   Gfx::Scene scene{};
-
-  loader.LoadFrom3DFile(filePath, fileData);
   loader.ExtractSceneInfoFrom3DFile(fileData, scene);
-
   Gfx::GameObject *playerCharacter =
       scene.FindGameObjectByName("player-character");
 
-  MovePlayer movePlayer{playerCharacter};
-
-  auto movePlayerLambda = [playerCharacter](const Core::FrameData &frameData) {
-    playerCharacter->Move();
-  };
-
-  engine.Start();
-
   Core::AppContext ctx;
   engine.GetContext(ctx);
-
   ctx.graphics->RegisterScene(scene);
+
+  engine.Start();
   ctx.graphics->PaintFrame();
 
   engine.Stop();

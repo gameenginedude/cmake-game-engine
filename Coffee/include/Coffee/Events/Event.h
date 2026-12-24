@@ -47,9 +47,15 @@ private:
 inline Event::~Event() = default;
 
 template <typename T>
-concept IsEventDerived = std::derived_from<T, Event> && requires {
-  { T::Type } -> std::same_as<const EventType &>;
-};
+concept IsEventDerived =
+    std::derived_from<T, Event> // returns true_type if T is derived from Event
+    && requires {
+         // write your own rules for the IsEventDerived concept
+         {
+           T::Type // like it should have a Type (static member variable)
+         } -> std::same_as<const EventType &>; // and it should return an
+                                               // EventType enum value
+       };
 
 template <typename F, typename T>
 concept IsEventHandler = requires(const F &func, T &event) {

@@ -46,7 +46,7 @@ public:
     COFFEE_PRINT("Pipeline created");
   }
   void IssueDrawCommandToGPU(const Memory::GpuSavedData &) {
-    COFFEE_PRINT("Drawing frame as per the saved data");
+    COFFEE_PRINT("Painting frame as per the saved data (current Scene)");
   }
 
 private:

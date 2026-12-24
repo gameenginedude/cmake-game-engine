@@ -1,6 +1,7 @@
 #include "Coffee/Graphics/Graphics.h"
 #include "Coffee/Loaders/ShaderLoader.h"
 #include "Coffee/Logs.h"
+#include "Coffee/Memory/Memory.h"
 #include "Coffee/Renderer/Renderer.h"
 
 namespace Coffee {
@@ -40,20 +41,15 @@ void Graphics::InitializeGraphics(OSWindow *window,
       // terms of painting analogy)
   };
 
-  // m_renderer.CreatePipeline(basicMaterialShading, basicMaterialPipeline);
-  // m_renderer.CreateRenderPass(basicMaterialPass);
+  m_renderer->CreatePipeline(basicMaterialShaders, basicMaterialPipeline);
+  m_renderer->CreateRenderPass(basicMaterialPass);
 
   COFFEE_PRINT("basic material render pass created, pipelines ready!");
   // similarly write your own pipelines / renderpasses as per your need.
 }
 
 void Graphics::PaintFrame() {
-  // m_renderer.IssueDrawCommandToGPU(m_memory.GetGPUDataPtr());
-  // std::cout << "All the scene data saved in the GPU memory is painted on
-  // screen"
-  //              "according to the Renderpasses and Pipelines defined by the "
-  //              "developer"
-  //           << '\n';
+  m_renderer->IssueDrawCommandToGPU(Memory::Manager::GetGpuData());
 };
 
 void Graphics::RegisterScene(const Scene &scene) {
@@ -62,9 +58,9 @@ void Graphics::RegisterScene(const Scene &scene) {
   //
   // in the below dumb examples, assume some data handle instead of nullptr,
   // pointing to data in the Scene
-  // m_memory.CopyMeshRelatedDataToGPU(nullptr);
-  // m_memory.CopyTransformsRelatedDataToGPU(nullptr);
-  // m_memory.CopyMaterialsDataToGPU(nullptr);
+  Memory::Manager::CopyMeshRelatedDataToGPU(nullptr);
+  Memory::Manager::CopyTransformsRelatedDataToGPU(nullptr);
+  Memory::Manager::CopyMaterialsDataToGPU(nullptr);
 }
 
 } // namespace Gfx

@@ -2,6 +2,7 @@
 
 #include "Coffee/Events/Event.h"
 #include <cassert>
+#include <cstddef>
 #include <vector>
 namespace Coffee {
 namespace Events {
