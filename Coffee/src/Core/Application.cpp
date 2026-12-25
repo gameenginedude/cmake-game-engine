@@ -1,4 +1,5 @@
 #include "Coffee/Core/Application.h"
+#include "Coffee/Core/Lifecycle.h"
 #include "Coffee/Core/Time.h"
 #include "Coffee/Core/Window.h"
 #include "Coffee/Graphics/Graphics.h"
@@ -33,9 +34,23 @@ void Application::Start() {
   m_window->AddSubscriber(&app);
   m_window->AddSubscriber(m_graphics);
 
+  for (auto *sub : m_subscribers) {
+    if (sub->IsLifecycleType()) {
+      static_cast<Lifecycle *>(sub)->OnStart();
+    }
+  }
+
   StartGame();
 }
-void Application::Stop() { StopGame(); }
+void Application::Stop() {
+  StopGame();
+
+  for (auto *sub : m_subscribers) {
+    if (sub->IsLifecycleType()) {
+      static_cast<Lifecycle *>(sub)->OnStop();
+    }
+  }
+}
 
 void Application::StartGame() {
   m_isGameStillRunning = true;
@@ -46,9 +61,18 @@ void Application::StartGame() {
     // Update all the data specific to the frame, and then paint the frame
 
     FrameData timeData = m_time->UpdateFrameTime();
-    // let the game dev use this area
-    //
-    // onUpdate(timeData);
+
+    for (auto *sub : m_subscribers) {
+      if (sub->IsLifecycleType()) {
+        static_cast<Lifecycle *>(sub)->OnUpdate(timeData);
+      }
+    }
+
+    for (auto *sub : m_subscribers) {
+      if (sub->IsLifecycleType()) {
+        static_cast<Lifecycle *>(sub)->OnRender(timeData);
+      }
+    }
   }
 }
 void Application::StopGame() { m_isGameStillRunning = false; }

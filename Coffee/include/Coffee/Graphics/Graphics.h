@@ -25,7 +25,7 @@ struct GraphicsConfig {
   // level rendering settings
 };
 
-class Graphics : public Events::Subscriber {
+class Graphics {
 public:
   static Graphics &Get() {
     static Graphics instance;
@@ -36,41 +36,6 @@ public:
   Graphics &operator=(const Graphics &) = delete;
   Graphics(Graphics &&) = delete;
   Graphics &operator=(Graphics &&) = delete;
-
-  void OnEvent(Events::Event &event) override {
-    using namespace Events;
-
-    auto handleMouseMoveLambda = [this](MouseMovedEvent &mouseMove) -> bool {
-      COFFEE_PRINT("Graphics class:: MouseMove detected:: X : "
-                   << mouseMove.GetMouseXY().x
-                   << ", Y : " << mouseMove.GetMouseXY().y << "\n");
-      return true;
-    };
-
-    auto handleMouseClickedLambda =
-        [this](MouseClickedEvent &mouseClick) -> bool {
-      COFFEE_PRINT("Graphics class:: MouseClick detected:: X : "
-                   << mouseClick.GetMouseXY().x
-                   << ", Y : " << mouseClick.GetMouseXY().y << '\n'
-                   << mouseClick.GetMouseButtonTypeName()
-                   << " button clicked!\n");
-      return true;
-    };
-
-    auto handleWindowSizeLamdba =
-        [this](WindowResizedEvent &windowSize) -> bool {
-      COFFEE_PRINT("Graphics class:: WindowResize detected:: W : "
-                   << windowSize.GetWindowSize().width
-                   << ", H : " << windowSize.GetWindowSize().height << '\n');
-      return true;
-    };
-
-    Dispatcher eventDispatcher{event};
-
-    eventDispatcher.Dispatch<MouseMovedEvent>(handleMouseMoveLambda);
-    eventDispatcher.Dispatch<MouseClickedEvent>(handleMouseClickedLambda);
-    eventDispatcher.Dispatch<WindowResizedEvent>(handleWindowSizeLamdba);
-  }
 
   void Init();
   // registers the scene (sets the active scene that needs to be painted in the

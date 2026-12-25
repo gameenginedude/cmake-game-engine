@@ -9,6 +9,7 @@ target_sources(
          #
          FILES
          ${ENGINE_INCLUDE_DIR}/Coffee/Core/Application.h
+         ${ENGINE_INCLUDE_DIR}/Coffee/Core/Lifecycle.h
          ${ENGINE_INCLUDE_DIR}/Coffee/Core/CoreDefs.h
   PRIVATE FILE_SET
           myPrivateHeaders

@@ -1,9 +1,11 @@
 #pragma once
 
 #include "Coffee/Core/CoreDefs.h"
+#include "Coffee/Core/Lifecycle.h"
 #include "Coffee/Events/Observer.h"
 #include "Coffee/Graphics/Graphics.h"
 #include "Coffee/Logs.h"
+#include <cassert>
 #include <functional>
 #include <stdexcept>
 
@@ -18,7 +20,7 @@ struct AppContext {
   Gfx::Graphics *graphics{};
 };
 
-class Application : public Events::Subscriber {
+class Application : public Events::Subscriber, public Events::Publisher {
 public:
   using OnUpdateFunc = std::function<void(const FrameData &)>;
 
@@ -31,7 +33,7 @@ public:
   Application &operator=(Application &&) = delete;
 
   void OnEvent(Events::Event &event) override {
-    // COFFEE_PRINT("Application class: Event recieved");
+    Get().PublishEvent(event); // publish to Application's subscribers ??
   }
 
   void Start();
@@ -54,6 +56,13 @@ private:
 
   void StartGame();
   void StopGame();
+
+  // helper method to subscribe lifecycle instances
+  void SubscribeLifecycle(Lifecycle *lifecycle) {
+    assert(lifecycle->IsLifecycleType() && "pass lifecycle ptrs only!!");
+
+    Get().AddSubscriber(lifecycle);
+  }
 
 private:
   bool m_isGameStillRunning = false;
