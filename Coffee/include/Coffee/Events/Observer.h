@@ -12,8 +12,8 @@ class Subscriber {
 public:
   virtual ~Subscriber() = 0;
 
-  virtual void OnEvent(Event &event) = 0; // pure virtual
-  virtual bool IsLifecycleType() { return false; }
+  virtual void OnEvent(Event &event) {}
+  virtual bool IsLifecycleType() const { return false; }
 };
 
 inline Subscriber::~Subscriber() = default;

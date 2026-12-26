@@ -12,7 +12,7 @@ public:
   virtual void OnRender(FrameData &) {}
   virtual void OnStop() {}
 
-  bool IsLifecycleType() override { return true; }
+  bool IsLifecycleType() const override { return true; }
 };
 
 } // namespace Core

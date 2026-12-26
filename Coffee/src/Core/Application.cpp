@@ -32,7 +32,6 @@ void Application::Start() {
   Application &app = Application::Get();
 
   m_window->AddSubscriber(&app);
-  m_window->AddSubscriber(m_graphics);
 
   for (auto *sub : m_subscribers) {
     if (sub->IsLifecycleType()) {

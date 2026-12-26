@@ -1,61 +1,88 @@
 
 #include "Coffee/Coffee.h"
-#include "Coffee/Core/CoreDefs.h"
-#include "Coffee/Events/Event.h"
-#include "Coffee/Events/MouseEvents.h"
 
 #include <iostream>
 #include <string_view>
 
 using namespace Coffee;
+using namespace Events;
+using namespace Core;
 
-class GameSystem : public Core::Lifecycle {
+class GameSystem : public Lifecycle {
 public:
-  bool HandleMouseClick(Events::MouseClickedEvent &click) {
-    // click event
+  bool HandleMouseClick(MouseClickedEvent &click) {
+    if (click.GetMouseButtonType() == MouseButtonType::Middle) {
+      playerCharacter->Move();
+    }
+
     return true;
   }
-
-  void OnEvent(Events::Event &event) override {
-    Events::Dispatcher dispatcher{event};
-    dispatcher.Dispatch<Events::MouseClickedEvent>(
-        [this](Events::MouseClickedEvent &click) {
-          return HandleMouseClick(click);
-        });
+  void OnEvent(Event &event) override {
+    Dispatcher dispatch{event};
+    dispatch.Dispatch<MouseClickedEvent>(
+        [this](MouseClickedEvent &click) { return HandleMouseClick(click); });
   }
-
-  void OnStart() override {}
-  void OnUpdate(Core::FrameData &) override {}
-  void OnRender(Core::FrameData &) override {}
+  void OnStart() override {
+    Loaders::CppFriendlyFormat fileData{};
+    Loaders::GltfLoader loader{};
+    std::string_view filePath = "some/path/to/your/3dModel.gltf";
+    loader.LoadFrom3DFile(filePath, fileData);
+    loader.ExtractSceneInfoFrom3DFile(fileData, scene);
+    playerCharacter = scene.FindGameObjectByName("player-character");
+    engine.GetContext(ctx);
+    ctx.graphics->RegisterScene(scene);
+  }
+  void OnUpdate(FrameData &) override {}
+  void OnRender(FrameData &) override {
+    // runs inside game loop
+    // ctx.graphics->PaintFrame();
+  }
   void OnStop() override {}
+
+private:
+  Gfx::Scene scene{};
+  Gfx::GameObject *playerCharacter;
+  Application &engine = Application::Get();
+  AppContext ctx{};
 };
 
-// class UISystem : public Core::Lifecycle {};
-// class AudioSystem : public Core::Lifecycle {};
-// class DialogueSystem : public Core::Lifecycle {};
-// class CombatSystem : public Core::Lifecycle {};
+class UISystem : public Lifecycle {
+  bool HandleMouseClick(MouseClickedEvent &click) {
+    if (click.GetMouseXY().x < 100 && click.GetMouseXY().y < 100 &&
+        click.GetMouseButtonType() == MouseButtonType::Left) {
+      engine.Stop();
+    }
+
+    return false;
+  }
+
+  void OnEvent(Event &event) override {
+    Dispatcher dispatch{event};
+    dispatch.Dispatch<MouseClickedEvent>(
+        [this](MouseClickedEvent &click) { return HandleMouseClick(click); });
+  }
+  void OnStart() override {}
+  void OnUpdate(FrameData &) override {}
+  void OnRender(FrameData &) override {}
+  void OnStop() override {}
+
+private:
+  Application &engine = Application::Get();
+};
+// class AudioSystem : public Lifecycle {};
+// class DialogueSystem : public Lifecycle {};
+// class CombatSystem : public Lifecycle {};
 
 int main() {
-  Core::Application &engine = Core::Application::Get();
-  Loaders::CppFriendlyFormat fileData{};
+  Application &engine = Application::Get();
 
-  Loaders::GltfLoader loader{};
-  std::string_view filePath = "some/path/to/your/3dModel.gltf";
-  loader.LoadFrom3DFile(filePath, fileData);
+  UISystem ui{};
+  GameSystem game{};
 
-  Gfx::Scene scene{};
-  loader.ExtractSceneInfoFrom3DFile(fileData, scene);
-  Gfx::GameObject *playerCharacter =
-      scene.FindGameObjectByName("player-character");
-
-  Core::AppContext ctx;
-  engine.GetContext(ctx);
-  ctx.graphics->RegisterScene(scene);
+  engine.SubscribeLifecycle(&ui);
+  engine.SubscribeLifecycle(&game);
 
   engine.Start();
-  ctx.graphics->PaintFrame();
-
-  engine.Stop();
 
   return 0;
 }

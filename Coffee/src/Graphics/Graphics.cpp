@@ -49,6 +49,7 @@ void Graphics::InitializeGraphics(OSWindow *window,
 }
 
 void Graphics::PaintFrame() {
+  // issues the draw command on the GPU
   m_renderer->IssueDrawCommandToGPU(Memory::Manager::GetGpuData());
 };
 

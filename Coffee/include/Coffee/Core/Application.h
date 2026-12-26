@@ -50,19 +50,19 @@ public:
     ctx.graphics = m_graphics;
   }
 
-private:
-  Application();
-  ~Application();
-
-  void StartGame();
-  void StopGame();
-
   // helper method to subscribe lifecycle instances
   void SubscribeLifecycle(Lifecycle *lifecycle) {
     assert(lifecycle->IsLifecycleType() && "pass lifecycle ptrs only!!");
 
     Get().AddSubscriber(lifecycle);
   }
+
+private:
+  Application();
+  ~Application();
+
+  void StartGame();
+  void StopGame();
 
 private:
   bool m_isGameStillRunning = false;
